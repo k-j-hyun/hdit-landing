@@ -10,9 +10,17 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
-body{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#fff;color:#111;overflow-x:hidden;padding-bottom:76px;}
+body{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#E9EEF7;color:#111;overflow-x:hidden;}
 a{color:inherit;}
 .wrap{max-width:480px;margin:0 auto;padding:0 24px;}
+.page{background:#fff;max-width:480px;margin:0 auto;padding-bottom:76px;position:relative;}
+
+/* PC·태블릿 화면에서는 모바일 카드가 중앙에 떠 있는 레이아웃으로 */
+@media (min-width:560px){
+  body{padding:40px 16px;}
+  .page{margin:0 auto;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(10,30,70,0.18);}
+  .sticky-cta{border-radius:16px 16px 0 0;box-shadow:0 -10px 30px rgba(10,30,70,0.18);}
+}
 
 /* 상단 안내바 */
 .topbar{background:#0a0a0a;color:#f1f1f1;text-align:center;font-size:11.5px;font-weight:600;padding:9px 12px;letter-spacing:0.2px;line-height:1.5;}
@@ -144,6 +152,7 @@ footer{background:#0a0a0a;color:#fff;padding:36px 24px;text-align:center;}
 </style>
 </head>
 <body>
+<div class="page">
 
 <div class="topbar">현대아이티 본사지점 · 전국 출장 가능 &nbsp;|&nbsp; 이번 달 <strong>프로모션 안내</strong>는 상담 시에만 드려요</div>
 
@@ -398,6 +407,8 @@ footer{background:#0a0a0a;color:#fff;padding:36px 24px;text-align:center;}
   </div>
   <div class="copy">(주)현대아이티 · 서울특별시 강동구 상일로10길 36, 3층<br>사업자등록번호 215-87-86862</div>
 </footer>
+
+</div>
 
 <div class="sticky-cta">
   <a href="#consult" class="s-consult">상담 문의</a>
