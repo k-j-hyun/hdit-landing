@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>현대아이티 전자칠판 | 전국 출장 상담 · 무료 시연</title>
+<meta name="description" content="현대아이티 본사지점. 학교·기업·공공기관 전자칠판 상담부터 방문 시연, 쇼룸 내방까지 한 번에. 전국 출장 가능, 클릭 한 번이면 편하게 문의하세요.">
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#fff;color:#111;overflow-x:hidden;padding-bottom:76px;}
+a{color:inherit;}
+.wrap{max-width:480px;margin:0 auto;padding:0 24px;}
+
+/* 상단 안내바 */
+.topbar{background:#0a0a0a;color:#f1f1f1;text-align:center;font-size:11.5px;font-weight:600;padding:9px 12px;letter-spacing:0.2px;line-height:1.5;}
+.topbar strong{color:#FFD600;font-weight:800;}
+
+/* 헤더 */
+header.site{background:#0a0a0a;padding:18px 24px;}
+.header-row{max-width:480px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+.header-row img{height:22px;display:block;}
+.header-tel{font-size:12.5px;color:#cfd6e3;font-weight:700;text-decoration:none;}
+
+/* 히어로 */
+.hero{padding:40px 24px 26px;background:linear-gradient(170deg,#EFF4FF 0%,#FBFCFF 55%,#fff 100%);border-bottom:1px solid #EAF0FB;}
+.hero-inner{max-width:480px;margin:0 auto;}
+.hero-kicker{font-size:11px;font-weight:800;letter-spacing:2px;color:#0047AB;text-transform:uppercase;margin-bottom:12px;}
+.hero-title{font-size:30px;font-weight:900;line-height:1.3;color:#0a0a0a;letter-spacing:-0.5px;margin-bottom:12px;}
+.hero-title .hl{background:#FFD600;padding:0 5px;border-radius:3px;}
+.hero-desc{font-size:14px;color:#555;line-height:1.75;margin-bottom:18px;}
+.hero-promo{font-size:12.5px;color:#444;line-height:1.75;padding:13px 15px;background:#F5F7FF;border-left:4px solid #0047AB;border-radius:0 10px 10px 0;margin-bottom:22px;}
+.hero-promo b{color:#0047AB;}
+
+/* 액션 카드 3개 */
+.action-grid{display:flex;flex-direction:column;gap:10px;}
+.action-card{display:flex;align-items:center;gap:14px;padding:16px 16px;border-radius:14px;text-decoration:none;border:1.5px solid #E2E6EF;background:#fff;transition:transform .12s;}
+.action-card:active{transform:scale(0.98);}
+.action-card.primary{background:#0047AB;border-color:#0047AB;}
+.action-num{flex-shrink:0;width:34px;height:34px;border-radius:9px;background:#F0F2F5;color:#0047AB;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;}
+.action-card.primary .action-num{background:rgba(255,255,255,0.18);color:#FFD600;}
+.action-text b{display:block;font-size:14.5px;font-weight:800;color:#0a0a0a;margin-bottom:2px;}
+.action-card.primary .action-text b{color:#fff;}
+.action-text span{font-size:11.5px;color:#888;line-height:1.5;}
+.action-card.primary .action-text span{color:#d6e3ff;}
+.action-arrow{margin-left:auto;font-size:16px;color:#aaa;flex-shrink:0;}
+.action-card.primary .action-arrow{color:#FFD600;}
+
+/* 통계 밴드 */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);max-width:480px;margin:0 auto;background:linear-gradient(135deg,#003a8c 0%,#0a5bd6 100%);}
+.stat{padding:22px 8px;text-align:center;border-right:1px solid rgba(255,255,255,0.14);}
+.stat:last-child{border-right:none;}
+.stat-num{font-size:23px;font-weight:900;color:#FFD600;line-height:1;letter-spacing:-0.3px;}
+.stat-label{font-size:10.5px;color:#d6e3ff;margin-top:7px;font-weight:600;line-height:1.4;}
+
+/* 섹션 공통 */
+.section{max-width:480px;margin:0 auto;padding:34px 24px;}
+.section-kicker{font-size:10.5px;font-weight:800;letter-spacing:2.5px;color:#0047AB;text-transform:uppercase;margin-bottom:8px;}
+.section-heading{font-size:21px;font-weight:900;color:#0a0a0a;line-height:1.35;margin-bottom:8px;letter-spacing:-0.3px;}
+.section-sub{font-size:12.5px;color:#777;line-height:1.7;margin-bottom:20px;}
+hr.sep{border:none;border-top:1px solid #EEF0F5;max-width:480px;margin:0 auto;}
+
+/* 제품 라인업 */
+.lineup{display:flex;flex-direction:column;gap:10px;}
+.lcard{background:#F8F9FF;border:1.5px solid #E2E6EF;border-radius:13px;padding:15px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.lcard .lname{font-size:13.5px;font-weight:800;color:#0a0a0a;}
+.lcard .ldesc{font-size:11px;color:#888;margin-top:3px;line-height:1.5;}
+.lcard .lprice{text-align:right;flex-shrink:0;}
+.lcard .lprice strong{display:block;font-size:14.5px;font-weight:900;color:#0047AB;white-space:nowrap;}
+.lcard .lprice span{font-size:9.5px;color:#999;}
+.lineup-note{font-size:11px;color:#999;line-height:1.7;margin-top:12px;padding:0 2px;}
+.spec-chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;}
+.spec-chip{font-size:11px;font-weight:700;color:#0047AB;background:#F0F2F5;padding:6px 11px;border-radius:20px;}
+
+/* 특장점 */
+.feat-grid{display:flex;flex-direction:column;gap:9px;}
+.feat{display:flex;align-items:flex-start;gap:13px;padding:15px;background:#F8F9FF;border-radius:12px;border-left:4px solid #0047AB;}
+.feat-num{flex-shrink:0;width:28px;height:28px;border-radius:8px;background:#0047AB;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.feat-label{font-size:13px;font-weight:800;color:#0a0a0a;margin-bottom:3px;}
+.feat-desc{font-size:11.5px;color:#666;line-height:1.6;}
+
+/* 레퍼런스 */
+.ref-chips{display:flex;flex-wrap:wrap;gap:7px;}
+.ref-chip{font-size:11.5px;font-weight:700;color:#333;background:#fff;border:1.5px solid #E2E6EF;padding:8px 13px;border-radius:20px;}
+
+/* 프로모 후킹 배너 */
+.promo-banner{background:linear-gradient(135deg,#13294B 0%,#0a0a0a 100%);border-radius:16px;padding:24px 22px;margin:0 24px;max-width:432px;}
+.promo-badge{display:inline-block;background:#FFD600;color:#0a0a0a;font-size:10.5px;font-weight:900;padding:4px 11px;border-radius:20px;letter-spacing:0.3px;margin-bottom:13px;}
+.promo-title{color:#fff;font-size:17px;font-weight:900;line-height:1.5;margin-bottom:10px;}
+.promo-title em{color:#FFD600;font-style:normal;}
+.promo-desc{color:#cfd6e3;font-size:12.5px;line-height:1.8;margin-bottom:16px;}
+.promo-cta{display:flex;align-items:center;justify-content:center;gap:6px;background:#FFD600;color:#0a0a0a;font-size:13.5px;font-weight:800;padding:13px;border-radius:11px;text-decoration:none;}
+
+/* 폼 섹션 */
+.form-section{background:#F8F9FF;}
+.field{margin-bottom:13px;}
+.field label{display:block;font-size:12.5px;font-weight:700;color:#333;margin-bottom:6px;}
+.field label .req{color:#0047AB;margin-left:2px;}
+.field input, .field select, .field textarea{width:100%;padding:12px 13px;border:1.5px solid #E2E6EF;border-radius:10px;font-size:14px;font-family:inherit;background:#fff;color:#111;}
+.field input:focus, .field select:focus, .field textarea:focus{outline:none;border-color:#0047AB;}
+.field textarea{resize:vertical;min-height:72px;}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.agree{display:flex;align-items:flex-start;gap:8px;font-size:11.5px;color:#777;line-height:1.6;margin:14px 0 16px;}
+.agree input{margin-top:2px;flex-shrink:0;}
+.btn-submit{width:100%;background:#0047AB;color:#fff;font-size:15px;font-weight:800;padding:16px;border-radius:12px;border:none;cursor:pointer;font-family:inherit;transition:filter .12s;}
+.btn-submit:active{filter:brightness(0.92);}
+.btn-submit:disabled{opacity:0.55;cursor:default;}
+.form-note{font-size:11px;color:#999;line-height:1.7;margin-top:10px;text-align:center;}
+.form-msg{display:none;text-align:center;padding:30px 10px;}
+.form-msg.show{display:block;}
+.form-msg .ok-mark{width:52px;height:52px;border-radius:50%;background:#0047AB;color:#fff;font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;}
+.form-msg .ok-title{font-size:16px;font-weight:800;color:#0a0a0a;margin-bottom:8px;}
+.form-msg .ok-desc{font-size:12.5px;color:#777;line-height:1.7;}
+.form-msg .ok-desc a{color:#0047AB;font-weight:700;text-decoration:none;}
+.form-error{display:none;font-size:12px;color:#c0392b;background:#FDECEA;padding:11px 13px;border-radius:9px;margin-top:10px;line-height:1.6;}
+.form-error.show{display:block;}
+
+/* 상담 섹션 */
+.consult-card{background:#fff;border:2px solid #0047AB;border-radius:16px;padding:22px 20px;text-align:center;}
+.consult-card .ctitle{font-size:16px;font-weight:800;color:#0a0a0a;margin-bottom:8px;line-height:1.5;}
+.consult-card .cdesc{font-size:12.5px;color:#777;line-height:1.7;margin-bottom:18px;}
+.btn-naver{display:flex;align-items:center;justify-content:center;gap:8px;background:#03C75A;color:#fff;font-size:14.5px;font-weight:800;padding:15px;border-radius:12px;text-decoration:none;margin-bottom:10px;}
+.btn-call-outline{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border:2px solid #0047AB;color:#0047AB;font-size:13.5px;font-weight:700;padding:13px;border-radius:12px;text-decoration:none;}
+
+/* 푸터 */
+footer{background:#0a0a0a;color:#fff;padding:36px 24px;text-align:center;}
+.footer-name{font-size:17px;font-weight:900;margin-bottom:4px;}
+.footer-sub{font-size:11.5px;color:#aaa;margin-bottom:22px;line-height:1.8;}
+.footer-btns{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-bottom:22px;}
+.fbtn{display:flex;align-items:center;gap:6px;padding:11px 19px;border-radius:50px;font-size:12.5px;font-weight:700;text-decoration:none;font-family:inherit;}
+.fbtn.call{background:#FFD600;color:#0a0a0a;}
+.fbtn.email{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.25);color:#fff;}
+.fbtn.blog{background:#03C75A;color:#fff;}
+.copy{font-size:10px;color:#444;line-height:1.8;}
+
+/* 하단 고정 CTA */
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:7px;max-width:480px;margin:0 auto;padding:9px 14px;background:rgba(255,255,255,0.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid #E6EAF1;box-shadow:0 -6px 22px rgba(0,0,0,0.08);}
+.sticky-cta a{flex:1;text-align:center;padding:12px 4px;border-radius:11px;font-size:12px;font-weight:800;text-decoration:none;line-height:1.3;}
+.sticky-cta .s-consult{background:linear-gradient(135deg,#FFE14D 0%,#FFD600 100%);color:#0a0a0a;}
+.sticky-cta .s-demo{background:#0047AB;color:#fff;}
+.sticky-cta .s-showroom{background:#13294B;color:#fff;}
+</style>
+</head>
+<body>
+
+<div class="topbar">현대아이티 본사지점 · 전국 출장 가능 &nbsp;|&nbsp; 이번 달 <strong>프로모션 안내</strong>는 상담 시에만 드려요</div>
+
+<header class="site">
+  <div class="header-row">
+    <img src="logo.png" alt="현대아이티">
+    <a href="tel:010-4747-4644" class="header-tel">010-4747-4644</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-kicker">HYUNDAI IT · 전자칠판 전문</div>
+    <h1 class="hero-title">학교든 회사든,<br>전자칠판 바꾸실 땐<br><span class="hl">현대아이티가 직접</span> 찾아갑니다</h1>
+    <p class="hero-desc">본사 직영 상담으로 중간 마진 없이, 필요한 사양만 딱 맞춰 안내해드려요. 서울 본사부터 지방 현장까지, 전국 어디든 출장 상담이 가능합니다.</p>
+    <div class="hero-promo">가격표는 매일 달라지지 않지만, <b>할인·사은 프로모션은 매달 구성이 바뀌어요.</b> 홈페이지엔 따로 올리지 않고, 상담 요청 주신 분께만 가장 먼저 안내해드리고 있습니다.</div>
+
+    <div class="action-grid">
+      <a href="#consult" class="action-card primary">
+        <div class="action-num">1</div>
+        <div class="action-text"><b>제품 상담 / 문의</b><span>모델 선택부터 설치까지 한 번에 안내</span></div>
+        <div class="action-arrow">›</div>
+      </a>
+      <a href="#demo" class="action-card">
+        <div class="action-num">2</div>
+        <div class="action-text"><b>무료 방문 시연 신청</b><span>담당자가 제품을 들고 직접 찾아갑니다</span></div>
+        <div class="action-arrow">›</div>
+      </a>
+      <a href="#showroom" class="action-card">
+        <div class="action-num">3</div>
+        <div class="action-text"><b>쇼룸 내방 예약</b><span>본사 쇼룸에서 전 라인업 비교 체험</span></div>
+        <div class="action-arrow">›</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><div class="stat-num">1.8ms</div><div class="stat-label">업계 최상위권<br>판서 반응속도</div></div>
+  <div class="stat"><div class="stat-num">3년</div><div class="stat-label">무상 A/S<br>보증 기간</div></div>
+  <div class="stat"><div class="stat-num">국내생산</div><div class="stat-label">전자칠판<br>국내 제조</div></div>
+</div>
+
+<section class="section">
+  <div class="section-kicker">Line-up</div>
+  <h2 class="section-heading">용도에 맞게 고르는<br>현대아이티 전자칠판</h2>
+  <p class="section-sub">아래는 참고용 시작가입니다. 선납금·약정기간 조합에 따라 더 낮아질 수 있고, 지금 적용되는 프로모션가는 상담 시 바로 확인하실 수 있어요.</p>
+  <div class="lineup">
+    <div class="lcard">
+      <div><div class="lname">TAB PRIME 55·65형</div><div class="ldesc">소형 회의실 · 스터디룸에 적합</div></div>
+      <div class="lprice"><strong>월 41,000원~</strong><span>일시불 195만원~</span></div>
+    </div>
+    <div class="lcard">
+      <div><div class="lname">MX 시리즈 55~98형</div><div class="ldesc">일반 교실 · 사무실 표준 라인업</div></div>
+      <div class="lprice"><strong>월 36,600원~</strong><span>일시불 230만원~</span></div>
+    </div>
+    <div class="lcard">
+      <div><div class="lname">IX 시리즈 65~98형</div><div class="ldesc">업그레이드 사양 · 대형 강의실</div></div>
+      <div class="lprice"><strong>월 75,900원~</strong><span>일시불 490만원~</span></div>
+    </div>
+    <div class="lcard">
+      <div><div class="lname">AX135 올인원 LED</div><div class="ldesc">강당 · 로비용 초대형 플래그십</div></div>
+      <div class="lprice"><strong>월 1,380,000원~</strong><span>일시불 3,750만원~</span></div>
+    </div>
+  </div>
+  <div class="spec-chip-row">
+    <span class="spec-chip">55~98형 전 사이즈</span>
+    <span class="spec-chip">RAM 16~32GB</span>
+    <span class="spec-chip">SSD 256~512GB</span>
+    <span class="spec-chip">벽걸이 · 전동스탠드 선택</span>
+  </div>
+  <p class="lineup-note">※ 위 금액은 벽걸이형 기준 정상가이며 부가세가 포함된 금액입니다. 전동·선반스탠드 추가, 렌탈 개월 수에 따라 금액이 달라집니다. 정확한 견적과 이번 달 프로모션은 상담 시 무료로 안내해드립니다.</p>
+</section>
+
+<hr class="sep">
+
+<section class="section">
+  <div class="section-kicker">Why Hyundai IT</div>
+  <h2 class="section-heading">같은 전자칠판 같아 보여도<br>디테일에서 <span style="color:#0047AB">차이가 납니다</span></h2>
+  <div class="feat-grid">
+    <div class="feat"><div class="feat-num">1</div><div><div class="feat-label">판서 반응속도 1.8ms</div><div class="feat-desc">업계 최고 수준의 반응속도로 필기 끊김이 없습니다</div></div></div>
+    <div class="feat"><div class="feat-num">2</div><div><div class="feat-label">RPGLASS 기술</div><div class="feat-desc">빛 반사·번짐·플리커 현상 없이, 밝은 곳에서도 선명합니다</div></div></div>
+    <div class="feat"><div class="feat-num">3</div><div><div class="feat-label">무상 A/S 3년</div><div class="feat-desc">업계 최고 수준의 보증 기간으로 안심하고 쓰실 수 있어요</div></div></div>
+    <div class="feat"><div class="feat-num">4</div><div><div class="feat-label">컨시어지 서비스</div><div class="feat-desc">6개월마다 CX매니저가 방문해 펌웨어·AS·사용법을 챙겨드립니다</div></div></div>
+    <div class="feat"><div class="feat-num">5</div><div><div class="feat-label">렌탈 종료 후에도 지원</div><div class="feat-desc">계약이 끝나도 펌웨어 업데이트 등 지속적인 관리가 이어집니다</div></div></div>
+    <div class="feat"><div class="feat-num">6</div><div><div class="feat-label">국내 유일 생산</div><div class="feat-desc">전국 학교 2곳 중 1곳이 현대아이티 전자칠판을 쓰고 있어요</div></div></div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<section class="section">
+  <div class="section-kicker">Reference</div>
+  <h2 class="section-heading">큰 행사일수록<br>현대아이티를 찾습니다</h2>
+  <div class="ref-chips">
+    <span class="ref-chip">APEC 2025</span>
+    <span class="ref-chip">청룡영화제</span>
+    <span class="ref-chip">대통령 개표방송</span>
+    <span class="ref-chip">서울패션위크</span>
+    <span class="ref-chip">드라마 협찬</span>
+    <span class="ref-chip">공영방송 뉴스칠판</span>
+  </div>
+</section>
+
+<section style="padding:6px 0 34px;">
+  <div class="promo-banner">
+    <span class="promo-badge">이번 달 한정</span>
+    <div class="promo-title">공개하지 않는 할인,<br><em>상담하시면 바로</em> 알려드립니다</div>
+    <div class="promo-desc">현대아이티는 매달 구성이 다른 할인·사은 프로모션을 진행하고 있어요. 과도한 노출을 막기 위해 홈페이지에는 싣지 않고, 상담 요청하신 분께만 먼저 안내드립니다. 지금 문의하시면 이번 달 조건을 가장 먼저 확인하실 수 있어요.</div>
+    <a href="#consult" class="promo-cta">이번 달 혜택 상담받기</a>
+  </div>
+</section>
+
+<section class="section" id="consult">
+  <div class="section-kicker">01 · Consult</div>
+  <h2 class="section-heading">제품 상담 / 문의</h2>
+  <p class="section-sub">모델 선택이 고민되신다면, 설치 환경과 용도만 알려주세요. 담당자가 맞는 사양과 가격을 정리해서 안내해드립니다.</p>
+  <div class="consult-card">
+    <div class="ctitle">간단한 정보만 남겨주시면<br>담당자가 직접 연락드립니다</div>
+    <div class="cdesc">아래 버튼을 누르면 네이버 폼으로 이동합니다.<br>급하신 경우 바로 전화 주셔도 좋습니다.</div>
+    <a href="https://form.naver.com/response/UME13-VhPNjJF5Q8nFLDEw" target="_blank" rel="noopener" class="btn-naver">네이버 폼으로 상담 신청하기</a>
+    <a href="tel:010-4747-4644" class="btn-call-outline">010-4747-4644 바로 전화하기</a>
+  </div>
+</section>
+
+<hr class="sep">
+
+<section class="section form-section" id="demo">
+  <div class="section-kicker">02 · Free Demo</div>
+  <h2 class="section-heading">무료 방문 시연 신청하기</h2>
+  <p class="section-sub">제품을 직접 써보고 결정하실 수 있도록, 담당자가 샘플을 들고 찾아갑니다. 전국 출장 가능하니 편하게 남겨주세요.</p>
+
+  <form id="demoForm" novalidate>
+    <div class="field">
+      <label>성함 / 담당자명<span class="req">*</span></label>
+      <input type="text" name="성함" placeholder="홍길동" required>
+    </div>
+    <div class="field">
+      <label>연락처<span class="req">*</span></label>
+      <input type="tel" name="연락처" placeholder="010-0000-0000" required>
+    </div>
+    <div class="field">
+      <label>시연 희망 지역 / 주소<span class="req">*</span></label>
+      <input type="text" name="시연희망지역" placeholder="예) 경기도 성남시 ○○초등학교" required>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>관심 모델</label>
+        <select name="관심모델">
+          <option value="">상담 후 추천 받기</option>
+          <option value="TAB PRIME">TAB PRIME</option>
+          <option value="MX 시리즈">MX 시리즈</option>
+          <option value="IX 시리즈">IX 시리즈</option>
+          <option value="AX135">AX135 올인원</option>
+          <option value="기타/잘모름">기타 · 잘 모르겠음</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>희망 방문일</label>
+        <input type="date" name="희망방문일">
+      </div>
+    </div>
+    <div class="field">
+      <label>추가로 전달하실 내용</label>
+      <textarea name="문의내용" placeholder="설치 공간, 용도, 인원수 등 편하게 적어주세요"></textarea>
+    </div>
+    <input type="hidden" name="_subject" value="[인스타그램] 무료 방문 시연 신청">
+    <input type="hidden" name="_template" value="table">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <label class="agree">
+      <input type="checkbox" required>
+      입력하신 정보는 방문 시연 상담 목적으로만 사용되며, 상담 완료 후 안전하게 폐기됩니다. 내용에 동의합니다.
+    </label>
+    <button type="submit" class="btn-submit">방문 시연 신청 완료하기</button>
+    <div class="form-error" id="demoError">전송 중 문제가 발생했어요. 번거로우시겠지만 010-4747-4644로 전화 주시면 바로 도와드리겠습니다.</div>
+    <div class="form-note">신청해주시면 영업일 기준 1일 이내로 담당자가 연락드립니다.</div>
+  </form>
+
+  <div class="form-msg" id="demoMsg">
+    <div class="ok-mark">✓</div>
+    <div class="ok-title">신청이 접수되었습니다</div>
+    <div class="ok-desc">남겨주신 연락처로 담당자가 곧 연락드릴게요.<br>급하신 경우 <a href="tel:010-4747-4644">010-4747-4644</a>로 바로 전화 주세요.</div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<section class="section form-section" id="showroom">
+  <div class="section-kicker">03 · Showroom</div>
+  <h2 class="section-heading">쇼룸 내방 예약하기</h2>
+  <p class="section-sub">본사 쇼룸에 오시면 TAB PRIME부터 AX135까지 전 라인업을 한 자리에서 직접 비교해보실 수 있습니다. 미리 예약해주시면 기다리지 않고 바로 안내해드려요.</p>
+
+  <form id="showroomForm" novalidate>
+    <div class="field">
+      <label>성함 / 담당자명<span class="req">*</span></label>
+      <input type="text" name="성함" placeholder="홍길동" required>
+    </div>
+    <div class="field">
+      <label>연락처<span class="req">*</span></label>
+      <input type="tel" name="연락처" placeholder="010-0000-0000" required>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>방문 희망일</label>
+        <input type="date" name="방문희망일">
+      </div>
+      <div class="field">
+        <label>방문 인원</label>
+        <input type="text" name="방문인원" placeholder="예) 2명">
+      </div>
+    </div>
+    <div class="field">
+      <label>관심 모델</label>
+      <select name="관심모델">
+        <option value="">전체 라인업 둘러보기</option>
+        <option value="TAB PRIME">TAB PRIME</option>
+        <option value="MX 시리즈">MX 시리즈</option>
+        <option value="IX 시리즈">IX 시리즈</option>
+        <option value="AX135">AX135 올인원</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>추가로 전달하실 내용</label>
+      <textarea name="문의내용" placeholder="궁금하신 점을 미리 남겨주시면 더 꼼꼼히 준비해드릴게요"></textarea>
+    </div>
+    <input type="hidden" name="_subject" value="[인스타그램] 쇼룸 내방 예약">
+    <input type="hidden" name="_template" value="table">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <label class="agree">
+      <input type="checkbox" required>
+      입력하신 정보는 쇼룸 방문 예약 목적으로만 사용되며, 상담 완료 후 안전하게 폐기됩니다. 내용에 동의합니다.
+    </label>
+    <button type="submit" class="btn-submit">쇼룸 예약 신청하기</button>
+    <div class="form-error" id="showroomError">전송 중 문제가 발생했어요. 번거로우시겠지만 010-4747-4644로 전화 주시면 바로 도와드리겠습니다.</div>
+    <div class="form-note">예약해주시면 방문 전 담당자가 연락드려 일정을 확정합니다.</div>
+  </form>
+
+  <div class="form-msg" id="showroomMsg">
+    <div class="ok-mark">✓</div>
+    <div class="ok-title">예약 신청이 접수되었습니다</div>
+    <div class="ok-desc">일정 확정을 위해 담당자가 곧 연락드릴게요.<br>급하신 경우 <a href="tel:010-4747-4644">010-4747-4644</a>로 바로 전화 주세요.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">현대아이티 본사지점</div>
+  <div class="footer-sub">전략유통사업본부 · 전자칠판 전문 상담<br>전국 출장 가능 · 010-4747-4644</div>
+  <div class="footer-btns">
+    <a href="tel:010-4747-4644" class="fbtn call">전화 상담</a>
+    <a href="https://blog.naver.com/hditrental" target="_blank" rel="noopener" class="fbtn blog">블로그</a>
+    <a href="mailto:kjhyun@hyundaiit.com" class="fbtn email">이메일</a>
+  </div>
+  <div class="copy">(주)현대아이티 · 서울특별시 강동구 상일로10길 36, 3층<br>사업자등록번호 215-87-86862</div>
+</footer>
+
+<div class="sticky-cta">
+  <a href="#consult" class="s-consult">상담 문의</a>
+  <a href="#demo" class="s-demo">방문 시연</a>
+  <a href="#showroom" class="s-showroom">쇼룸 예약</a>
+</div>
+
+<script>
+(function(){
+  function handleForm(formId, msgId, errorId){
+    var form = document.getElementById(formId);
+    var msg = document.getElementById(msgId);
+    var err = document.getElementById(errorId);
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      err.classList.remove('show');
+      var btn = form.querySelector('.btn-submit');
+      btn.disabled = true;
+      btn.textContent = '전송 중...';
+      var data = new FormData(form);
+      fetch('https://formsubmit.co/ajax/spellrain@naver.com', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: data
+      }).then(function(res){
+        if(!res.ok) throw new Error('bad response');
+        return res.json();
+      }).then(function(){
+        form.style.display = 'none';
+        msg.classList.add('show');
+      }).catch(function(){
+        btn.disabled = false;
+        btn.textContent = formId === 'demoForm' ? '방문 시연 신청 완료하기' : '쇼룸 예약 신청하기';
+        err.classList.add('show');
+      });
+    });
+  }
+  handleForm('demoForm', 'demoMsg', 'demoError');
+  handleForm('showroomForm', 'showroomMsg', 'showroomError');
+})();
+</script>
+
+</body>
+</html>
