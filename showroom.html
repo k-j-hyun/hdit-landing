@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>쇼룸 내방 예약 | 현대아이티</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <div class="sub-head">
+    <a href="index.html" class="back-link">‹ 처음으로</a>
+    <img src="logo.png" alt="현대아이티" class="sub-logo">
+    <h1 class="sub-title">쇼룸 내방 예약하기</h1>
+    <p class="sub-desc">본사 쇼룸에 오시면 TAB PRIME부터 AX135까지 전 라인업을 한 자리에서 직접 비교해보실 수 있습니다. 미리 예약해주시면 기다리지 않고 바로 안내해드려요.</p>
+  </div>
+
+  <div class="form-section">
+    <form id="applyForm" novalidate>
+      <div class="field">
+        <label>성함 / 담당자명<span class="req">*</span></label>
+        <input type="text" name="성함" placeholder="홍길동" required>
+      </div>
+      <div class="field">
+        <label>연락처<span class="req">*</span></label>
+        <input type="tel" name="연락처" placeholder="010-0000-0000" required>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>방문 희망일</label>
+          <input type="date" name="방문희망일">
+        </div>
+        <div class="field">
+          <label>방문 인원</label>
+          <input type="text" name="방문인원" placeholder="예) 2명">
+        </div>
+      </div>
+      <div class="field">
+        <label>관심 모델</label>
+        <select name="관심모델">
+          <option value="">전체 라인업 둘러보기</option>
+          <option value="TAB PRIME">TAB PRIME</option>
+          <option value="MX 시리즈">MX 시리즈</option>
+          <option value="IX 시리즈">IX 시리즈</option>
+          <option value="AX135">AX135 올인원</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>추가로 전달하실 내용</label>
+        <textarea name="문의내용" placeholder="궁금하신 점을 미리 남겨주시면 더 꼼꼼히 준비해드릴게요"></textarea>
+      </div>
+      <input type="hidden" name="_subject" value="[인스타그램] 쇼룸 내방 예약">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <label class="agree">
+        <input type="checkbox" required>
+        입력하신 정보는 쇼룸 방문 예약 목적으로만 사용되며, 상담 완료 후 안전하게 폐기됩니다. 내용에 동의합니다.
+      </label>
+      <button type="submit" class="btn-submit navy">쇼룸 예약 신청하기</button>
+      <div class="form-error" id="applyError">전송 중 문제가 발생했어요. 잠시 후 다시 시도해주세요.</div>
+      <div class="form-note">예약해주시면 방문 전 담당자가 연락드려 일정을 확정합니다.</div>
+    </form>
+
+    <div class="form-msg" id="applyMsg">
+      <div class="ok-mark navy">✓</div>
+      <div class="ok-title">예약 신청이 접수되었습니다</div>
+      <div class="ok-desc">일정 확정을 위해 담당자가 곧 연락드릴게요.</div>
+    </div>
+  </div>
+
+</div>
+<script src="form.js"></script>
+</body>
+</html>
