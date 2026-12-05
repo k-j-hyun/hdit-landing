@@ -15,7 +15,7 @@ a{color:inherit;text-decoration:none;}
 .logo-hero img{height:46px;width:auto;}
 
 /* 후킹 헤드라인 */
-.hook{text-align:center;padding:4px 24px 40px;}
+.hook{text-align:center;padding:30px 24px 6px;}
 .hook-badge{display:inline-block;background:#FFF3CC;color:#9A6800;font-size:11.5px;font-weight:800;padding:6px 14px;border-radius:20px;margin-bottom:14px;letter-spacing:0.2px;}
 .hook-title{font-size:25px;font-weight:900;line-height:1.4;color:#0a0a0a;letter-spacing:-0.4px;}
 .hook-title em{color:#0047AB;font-style:normal;}
